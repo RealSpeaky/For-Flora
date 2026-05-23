@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>For the Love of My Life 🐞</title>
+
+<style>
+  body {
+    margin: 0;
+    overflow: hidden;
+    height: 100vh;
+    background: radial-gradient(circle at top, #120a1f, #05060a);
+    font-family: Arial, sans-serif;
+  }
+
+  .wrap {
+    position: relative;
+    width: 100%;
+    height: 100%;
+  }
+
+  .bug {
+    position: absolute;
+    font-size: 22px;
+    transition: transform 1.4s cubic-bezier(.2,.8,.2,1), opacity 1.4s ease;
+  }
+
+  .centerText {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%,-50%);
+    text-align: center;
+    color: #ffd6e7;
+    transition: 0.8s ease;
+  }
+
+  .centerText h1 {
+    margin: 0;
+    font-size: 2rem;
+    color: #ff4d88;
+  }
+
+  .centerText p {
+    margin-top: 6px;
+    font-size: 1rem;
+    opacity: 0.8;
+  }
+
+  .message {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%,-50%);
+    text-align: center;
+    color: #ffd6e7;
+    opacity: 0;
+    transition: 1.5s ease;
+    max-width: 600px;
+  }
+
+  .message h2 {
+    margin-bottom: 10px;
+    color: #ff5c9a;
+    font-size: 2rem;
+  }
+
+  .message p {
+    font-size: 1.05rem;
+    line-height: 1.7;
+  }
+
+  .show {
+    opacity: 1 !important;
+  }
+</style>
+</head>
+
+<body>
+
+<div class="wrap" id="wrap">
+
+  <div class="centerText" id="center">
+    <h1>Matthew ❤️ Flora</h1>
+    <p>some things just feel right 🐞</p>
+  </div>
+
+  <div class="message" id="msg">
+    <h2>for the love of my life 🐞</h2>
+    <p>
+      You are one of the most beautiful people i’ve ever known<br><br>
+
+      Not just how you look, but the way you care and the way you are<br><br>
+
+      You make things feel softer without even trying<br><br>
+
+      You are an AMAZING daughter, an AWESOME sister, and someone who deserves real love<br><br>
+
+      I just hope you always remember that you can always tell me all your problems.. and i will ALWAYS listen<br><br>
+
+      I love you Flora... and I Pinky Promise I always will... 
+    </p>
+  </div>
+
+</div>
+
+<script>
+
+const wrap = document.getElementById("wrap");
+const msg = document.getElementById("msg");
+const center = document.getElementById("center");
+
+let cx = window.innerWidth/2;
+let cy = window.innerHeight/2;
+
+let bugs = [];
+
+// heart shape
+let points = [];
+for (let t = 0; t < Math.PI * 2; t += 0.12) {
+  let x = 16 * Math.pow(Math.sin(t), 3);
+  let y = -(13 * Math.cos(t) - 5 * Math.cos(2*t) - 2 * Math.cos(3*t) - Math.cos(4*t));
+  points.push({x, y});
+}
+
+// create animated heart
+points.forEach((p, i) => {
+
+  let el = document.createElement("div");
+  el.className = "bug";
+  el.textContent = "🐞";
+
+  let jitterX = (Math.random()-0.5)*10;
+  let jitterY = (Math.random()-0.5)*10;
+
+  let x = cx + p.x * 12 + jitterX;
+  let y = cy + p.y * 12 + jitterY;
+
+  el.style.left = x + "px";
+  el.style.top = y + "px";
+
+  wrap.appendChild(el);
+
+  bugs.push({el, x, y});
+});
+
+// soft floating motion
+let time = 0;
+function floatHeart(){
+
+  time += 0.02;
+
+  bugs.forEach((b, i) => {
+    let wave = Math.sin(time*2 + i)*2;
+    b.el.style.transform = `translateY(${wave}px)`;
+  });
+
+  requestAnimationFrame(floatHeart);
+}
+floatHeart();
+
+// transition
+setTimeout(() => {
+
+  bugs.forEach((b, i) => {
+
+    let dx = cx - b.x;
+    let dy = cy - b.y;
+
+    setTimeout(() => {
+      b.el.style.transform = `translate(${dx}px,${dy}px) scale(0.1)`;
+      b.el.style.opacity = "0";
+    }, i * 6);
+  });
+
+  center.style.opacity = "0";
+
+  setTimeout(() => {
+    msg.classList.add("show");
+  }, 1100);
+
+}, 1700);
+
+</script>
+
+</body>
+</html>
